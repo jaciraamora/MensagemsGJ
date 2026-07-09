@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mural de Mensagens de Garcia & Jacira</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Old Standard;
+}
+
+body{
+
+background:#edf4fb;
+
+display:flex;
+
+justify-content:center;
+
+padding:65px 15px;
+
+}
+
+.foto2 {
+width:100%;
+height:220px;
+object-fit:cover;
+display:block;
+}
+
+.foto {
+width:100%;
+height:420px;
+object-fit:cover;
+display:block;
+}
+.container{
+
+width:100%;
+max-width:700px;
+
+}
+
+.card{
+
+background:#fff;
+
+border-radius:20px;
+
+padding:30px;
+
+box-shadow:0 10px 35px rgba(0,0,0,.08);
+
+}
+
+.fin{
+font-size:11px;
+text-align:center;
+
+color:#C1A897
+}
+
+h2{
+
+font-size:30px;
+
+text-align:center;
+
+color:#C1A897;
+
+margin-bottom:10px;
+font-family:Great Vibes;
+
+}
+
+.sub{
+
+text-align:center;
+
+color:#7b8794;
+
+font-size:15px;
+
+margin-bottom:35px;
+
+line-height:24px;
+
+}
+
+label{
+
+display:block;
+
+margin-bottom:8px;
+
+font-weight:600;
+
+color:#234;
+
+}
+
+input{
+
+width:100%;
+
+height:55px;
+
+padding:15px;
+
+border-radius:12px;
+
+border:1px solid #d9e3ef;
+
+outline:none;
+
+font-size:15px;
+
+margin-bottom:20px;
+
+transition:.3s;
+
+}
+
+input:focus{
+
+border-color:#3f7fd9;
+
+}
+
+textarea{
+
+width:100%;
+
+height:170px;
+
+resize:none;
+
+padding:15px;
+
+border-radius:12px;
+
+border:1px solid #d9e3ef;
+
+outline:none;
+
+font-size:15px;
+
+transition:.3s;
+
+margin-bottom:10px;
+
+}
+
+textarea:focus{
+
+border-color:#3f7fd9;
+
+}
+
+.contador{
+
+text-align:right;
+
+font-size:13px;
+
+color:#7b8794;
+
+margin-bottom:25px;
+
+}
+
+button{
+
+width:100%;
+
+height:55px;
+
+border:none;
+
+border-radius:14px;
+
+background:#C1A897;
+
+color:#fff;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#C1A897;
+
+}
+
+button:active{
+
+transform:scale(.98);
+
+}
+
+.areaMensagens{
+
+margin-top:45px;
+
+}
+
+.areaMensagens h3{
+
+text-align:center;
+
+font-size:28px;
+
+color:#214b7a;
+
+margin-bottom:25px;
+
+}
+
+.slider{
+
+background:#f7fbff;
+
+border-radius:18px;
+
+padding:35px 30px;
+
+min-height:240px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.nome{
+
+font-size:23px;
+
+font-weight:700;
+
+color:#244d83;
+
+margin-bottom:18px;
+
+text-align:center;
+
+}
+
+.mensagem{
+
+font-size:18px;
+
+line-height:33px;
+
+text-align:center;
+
+color:#555;
+
+font-style:italic;
+
+max-width:520px;
+
+}
+
+.indicadores{
+
+display:flex;
+
+justify-content:center;
+
+gap:10px;
+
+margin-top:22px;
+
+}
+
+.dot{
+
+width:12px;
+
+height:12px;
+
+border-radius:50%;
+
+background:#d4dce7;
+
+transition:.3s;
+
+}
+
+.dot.ativo{
+
+background:#3b82f6;
+
+transform:scale(1.2);
+
+}
+
+.fade{
+
+animation:fade .7s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(15px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.status{
+
+margin-top:20px;
+
+text-align:center;
+
+font-size:15px;
+
+font-weight:500;
+
+display:none;
+
+}
+
+.ok{
+
+color:#28a745;
+
+}
+
+.erro{
+
+color:#dc3545;
+
+}
+
+@media(max-width:600px){
+
+.card{
+
+padding:22px;
+
+}
+
+h2{
+
+font-size:25px;
+
+}
+
+.areaMensagens h3{
+
+font-size:23px;
+
+}
+
+.nome{
+
+font-size:20px;
+
+}
+
+.mensagem{
+
+font-size:16px;
+
+line-height:29px;
+
+}
+
+.casal{
+
+    font-size:48px;
+
+    font-family:"Cormorant Garamond", serif;
+    color:#C1A897;
+}
+
+
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<audio id="musica" loop>
+    <source src="música.mp3" type="audio/mpeg">
+</audio>
+
+<img src="foto1.jpg" alt="Foto" class="foto"
+
+<h2>Mural de Mensagens para Garcia e Jacira</h2>
+
+<p class="sub">
+Deixe uma mensagem de carinho para o Casal.
+Ela aparecerá automaticamente para todos que participarem.
+</p>
+
+<label>Seu nome</label>
+
+<input
+type="text"
+id="nome"
+maxlength="40"
+placeholder="Digite seu nome">
+
+<label>Sua mensagem</label>
+
+<textarea
+id="mensagem"
+maxlength="250"
+placeholder="Escreva sua mensagem de carinho..."></textarea>
+
+<div class="contador">
+
+<span id="contador">0</span>/250
+
+</div>
+
+<button id="btnEnviar">
+
+ENVIAR MENSAGEM 🤍
+
+</button>
+
+<div
+class="status"
+id="status"></div>
+
+<div class="areaMensagens">
+
+<h3>Mensagens dos Convidados</h3>
+
+<div class="slider fade">
+
+<div class="nome" id="nomeMensagem">
+
+A carregar...
+
+</div>
+
+<div class="mensagem" id="textoMensagem">
+
+As mensagens aparecerão aqui.
+
+</div>
+
+</div>
+
+<div
+class="indicadores"
+id="indicadores">
+
+ </div>
+<img src="foto2.jpg" alt="Foto" class="foto2"
+<footer class= "fin" >
+Site Desenvolvido com amor por 
+  <a href="https://wa.me/244951031634" target="_blank">
+  AMORA STUDIO 
+</a>
+</footer>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+getDatabase,
+ref,
+push,
+onValue,
+query,
+limitToLast
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig={
+
+apiKey:"AIzaSyAyNwfYFxyRlOshWP6P8vjM-YqKPNzBOjk",
+
+authDomain:"lista-de-presentes-2.firebaseapp.com",
+
+databaseURL:"https://lista-de-presentes-2-default-rtdb.firebaseio.com",
+
+projectId:"lista-de-presentes-2",
+
+storageBucket:"lista-de-presentes-2.firebasestorage.app",
+
+messagingSenderId:"269891050131",
+
+appId:"1:269891050131:web:4f5baf98c39d0d1e538b66",
+
+measurementId:"G-3ZH3KDFFRD"
+
+};
+
+const app=initializeApp(firebaseConfig);
+
+const db=getDatabase(app);
+
+const mensagensRef=query(ref(db,"mensagens"),limitToLast(100));
+
+const nome=document.getElementById("nome");
+
+const mensagem=document.getElementById("mensagem");
+
+const contador=document.getElementById("contador");
+
+const btn=document.getElementById("btnEnviar");
+
+const status=document.getElementById("status");
+
+const nomeMensagem=document.getElementById("nomeMensagem");
+
+const textoMensagem=document.getElementById("textoMensagem");
+
+const indicadores=document.getElementById("indicadores");
+
+let mensagens=[];
+
+let indice=0;
+
+mensagem.addEventListener("input",()=>{
+
+contador.textContent=mensagem.value.length;
+
+});
+
+btn.onclick=()=>{
+
+const n=nome.value.trim();
+
+const m=mensagem.value.trim();
+
+if(n===""||m===""){
+
+status.style.display="block";
+
+status.className="status erro";
+
+status.innerHTML="Preencha todos os campos.";
+
+return;
+
+}
+
+push(ref(db,"mensagens"),{
+
+nome:n,
+
+texto:m,
+
+data:Date.now()
+
+});
+
+status.style.display="block";
+
+status.className="status ok";
+
+status.innerHTML="Mensagem enviada 🤍";
+
+nome.value="";
+
+mensagem.value="";
+
+contador.textContent="0";
+
+setTimeout(()=>{
+
+status.style.display="none";
+
+},2500);
+
+};
+
+onValue(mensagensRef,(snapshot)=>{
+
+mensagens=[];
+
+snapshot.forEach(item=>{
+
+mensagens.push(item.val());
+
+});
+
+mensagens.reverse();
+
+criarIndicadores();
+
+mostrarMensagem(0);
+
+});
+
+function criarIndicadores(){
+
+indicadores.innerHTML="";
+
+mensagens.forEach((m,i)=>{
+
+const dot=document.createElement("div");
+
+dot.className="dot";
+
+dot.onclick=()=>{
+
+indice=i;
+
+mostrarMensagem(i);
+
+};
+
+indicadores.appendChild(dot);
+
+});
+
+}
+
+function mostrarMensagem(i){
+
+if(mensagens.length===0){
+
+nomeMensagem.innerHTML="Nenhuma mensagem";
+
+textoMensagem.innerHTML="Ainda não existem mensagens.";
+
+return;
+
+}
+
+indice=i;
+
+const atual=mensagens[i];
+
+nomeMensagem.innerHTML=atual.nome;
+
+textoMensagem.innerHTML='"'+atual.texto+'"';
+
+document.querySelector(".slider").classList.remove("fade");
+
+void document.querySelector(".slider").offsetWidth;
+
+document.querySelector(".slider").classList.add("fade");
+
+document.querySelectorAll(".dot").forEach((d,index)=>{
+
+d.classList.toggle("ativo",index===i);
+
+});
+
+}
+
+setInterval(()=>{
+
+if(mensagens.length<=1)return;
+
+indice++;
+
+if(indice>=mensagens.length){
+
+indice=0;
+
+}
+
+mostrarMensagem(indice);
+
+},5000);
+
+const musica = document.getElementById("musica");
+
+async function iniciarMusica() {
+    try {
+        musica.volume = 0.5;
+        await musica.play();
+        window.removeEventListener("pointerdown", iniciarMusica);
+    } catch (e) {
+        console.log(e);
+    }
+}
+
+window.addEventListener("pointerdown", iniciarMusica, { once: true });
+
+</script>
+
+</body>
+
+</html>
